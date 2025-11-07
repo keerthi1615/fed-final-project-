@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | AgriMarketplace</title>
+    <link rel="stylesheet" href="../styles/main.css"> 
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container">
+            <a href="../index.html" class="logo">AgriMarketplace</a> 
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="products.html">Browse Products</a></li>
+                    <li><a href="#">Logout</a></li> 
+                    <li><a href="dashboard-admin.html">Admin Panel</a></li> 
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container admin-layout">
+        
+        <aside class="dashboard-nav">
+            <h2>Admin Control Panel</h2>
+            <nav>
+                <ul>
+                    <li><a href="#user-accounts" class="active">Manage User Accounts</a></li>
+                    <li><a href="#transactions">Oversee Transactions</a></li>
+                    <li><a href="#maintenance">System Maintenance</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="dashboard-content">
+            
+            <div id="user-accounts" class="dashboard-section active-view">
+                <h1>Platform User Accounts</h1>
+                <p>View, approve, or suspend user accounts across all roles.</p>
+                
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-list">
+                        <tr><td>#101</td><td>Jane Doe</td><td>Admin</td><td style="color: green;">Active</td><td><button class="action-btn delete-btn">Suspend</button></td></tr>
+                        <tr><td>#205</td><td>Sweet Clover Apiaries</td><td>Farmer</td><td style="color: green;">Active</td><td><button class="action-btn edit-btn">Review</button></td></tr>
+                        <tr><td>#312</td><td>John Smith</td><td>Buyer</td><td style="color: green;">Active</td><td><button class="action-btn delete-btn">Suspend</button></td></tr>
+                        <tr><td>#215</td><td>Rural Craft Collective</td><td>Farmer</td><td style="color: orange; font-weight: bold;">Pending</td><td><button class="action-btn edit-btn">Approve</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="transactions" class="dashboard-section hidden-view">
+                <h1>Transaction Overview</h1>
+                <p>Monitor all sales, revenue, and payment flows.</p>
+                
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Product</th>
+                            <th>Amount</th>
+                            <th>Farmer</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>#0014</td><td>Lavender Honey</td><td>$12.50</td><td>Sweet Clover</td><td>2025-09-20</td></tr>
+                        <tr><td>#0013</td><td>Palm Baskets (x2)</td><td>$50.00</td><td>Rural Craft Co.</td><td>2025-09-18</td></tr>
+                        <tr><td>#0012</td><td>Chili Flakes</td><td>$4.99</td><td>Spicy Harvest</td><td>2025-09-17</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="maintenance" class="dashboard-section hidden-view">
+                <h1>System Maintenance & Health</h1>
+                <p>Current Platform Status: <strong style="color: green;">Operational</strong></p>
+                <p>Last Backup: 2025-09-21</p>
+                <button class="cta-button secondary">Run Health Check</button>
+                <button class="cta-button secondary">Force Backup</button>
+            </div>
+            
+        </section>
+        
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 AgriMarketplace. Empowering Rural Entrepreneurship.</p>
+                <div class="footer-links">
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../scripts/app.js"></script> 
+    
+    <script>
+        // REUSING the view switching logic from app.js but defined locally for Admin links
+        const adminNavLinks = document.querySelectorAll('.dashboard-nav a');
+        const adminSections = document.querySelectorAll('.dashboard-section');
+
+        adminNavLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); 
+                const targetId = e.target.getAttribute('href'); 
+
+                // Update Active Link Styling
+                adminNavLinks.forEach(l => l.classList.remove('active'));
+                e.target.classList.add('active');
+
+                // Switch Visibility of Content Sections
+                adminSections.forEach(section => {
+                    if ('#' + section.id === targetId) {
+                        section.classList.add('active-view');
+                        section.classList.remove('hidden-view');
+                    } else {
+                        section.classList.remove('active-view');
+                        section.classList.add('hidden-view');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

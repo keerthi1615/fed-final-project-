@@ -1,0 +1,10 @@
+# Backend dependencies
+backend/node_modules/
+
+# Frontend dependencies
+frontend/node_modules/
+
+# Other
+node_modules/
+.env
+.DS_Store
